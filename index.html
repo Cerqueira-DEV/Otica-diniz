@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Óticas Diniz Alcântara | Alta Óptica, Grifes e Lentes em São Gonçalo - RJ</title>
+    <meta name="description" content="Óticas Diniz Alcântara em São Gonçalo - RJ. Avaliação 5.0 estrelas no Google (+1.600 avaliações). Óculos de grau, solares, lentes ZEISS, Hoyalux, Ray-Ban Meta e atendimento com visagismo.">
+
+    <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        diniz: {
+                            red: '#C8102E',
+                            crimson: '#9E0B22',
+                            cream: '#FAF8F5',
+                            sand: '#F2EDE6',
+                            charcoal: '#141416',
+                            slate: '#26262A',
+                            gold: '#C5A059',
+                            goldLight: '#E5CFA0'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'editorial': '0 24px 60px -15px rgba(20, 20, 22, 0.08)',
+                        'card': '0 10px 35px -5px rgba(20, 20, 22, 0.05)',
+                        'glow-red': '0 12px 30px -6px rgba(200, 16, 46, 0.35)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS for Luxury Optical Micro-interactions & Animations -->
+    <style>
+        :root {
+            --diniz-red: #C8102E;
+            --diniz-crimson: #9E0B22;
+            --diniz-cream: #FAF8F5;
+            --diniz-charcoal: #141416;
+            --diniz-gold: #C5A059;
+        }
+
+        body {
+            background-color: var(--diniz-cream);
+            color: var(--diniz-charcoal);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Editorial Serif Styling */
+        .font-editorial {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF8F5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D1C9BE;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C8102E;
+        }
+
+        /* Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-delay-1 { transition-delay: 0.12s; }
+        .reveal-delay-2 { transition-delay: 0.24s; }
+        .reveal-delay-3 { transition-delay: 0.36s; }
+
+        /* Hero Stagger Entrance */
+        @keyframes fadeUpEditorial {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .hero-animate {
+            opacity: 0;
+            animation: fadeUpEditorial 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .hero-delay-1 { animation-delay: 0.1s; }
+        .hero-delay-2 { animation-delay: 0.25s; }
+        .hero-delay-3 { animation-delay: 0.4s; }
+        .hero-delay-4 { animation-delay: 0.55s; }
+
+        /* Optical Lens Refraction Ring */
+        @keyframes slowSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .optical-ring {
+            animation: slowSpin 38s linear infinite;
+        }
+
+        /* Glassmorphism Header */
+        .header-glass {
+            background: rgba(250, 248, 245, 0.86);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(20, 20, 22, 0.06);
+        }
+
+        /* Interactive Optical Spotlight on Hero Card */
+        .optical-showcase {
+            position: relative;
+            overflow: hidden;
+        }
+        .optical-spotlight {
+            pointer-events: none;
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.28) 0%, rgba(197,160,89,0.08) 45%, transparent 70%);
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            z-index: 20;
+            mix-blend-mode: screen;
+        }
+        .optical-showcase:hover .optical-spotlight {
+            opacity: 1;
+        }
+
+        /* Card Hover Lift */
+        .brand-card {
+            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+        }
+        .brand-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 22px 45px -12px rgba(20, 20, 22, 0.12);
+            border-color: rgba(200, 16, 46, 0.25);
+        }
+
+        /* Subtle Grain Texture Overlay */
+        .grain-bg::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.022;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Floating WhatsApp Pulse */
+        @keyframes pulseRing {
+            0% { transform: scale(0.95); opacity: 0.7; }
+            70% { transform: scale(1.35); opacity: 0; }
+            100% { transform: scale(1.35); opacity: 0; }
+        }
+        .wa-pulse::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            background-color: #25D366;
+            z-index: -1;
+            animation: pulseRing 2.4s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+        }
+    </style>
+</head>
+<body class="grain-bg antialiased selection:bg-diniz-red selection:text-white">
+
+    <!-- Top Utility Bar -->
+    <div class="bg-diniz-charcoal text-diniz-cream text-xs py-2 px-4 border-b border-white/10">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+                <span class="inline-flex items-center gap-1.5 font-medium text-diniz-goldLight">
+                    <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    5.0 no Google (+1.600 avaliações)
+                </span>
+                <span class="hidden sm:inline text-white/30">|</span>
+                <span class="hidden sm:inline text-white/80">Estrada Raul Veiga, 351 - Loja 10, Alcântara - São Gonçalo/RJ</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <!-- Dynamic Real-Time Store Status Badge -->
+                <div id="top-status-badge" class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-white/10 text-[11px] font-medium">
+                    <span id="top-status-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span id="top-status-text">Verificando horário...</span>
+                </div>
+                <a href="https://instagram.com/dinizniteroi_saogoncalo" target="_blank" rel="noopener noreferrer" class="hidden md:inline-flex items-center gap-1 text-white/80 hover:text-diniz-goldLight transition-colors">
+                    <span>@dinizniteroi_saogoncalo</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Sticky Header -->
+    <header id="main-header" class="sticky top-0 z-50 transition-all duration-300 bg-diniz-cream/95">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-11 h-11 rounded-2xl bg-diniz-red flex items-center justify-center shadow-md group-hover:bg-diniz-crimson transition-colors relative overflow-hidden">
+                        <!-- Stylized Optical Diniz Emblem -->
+                        <svg class="w-6 h-6 text-white" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="10.5" cy="16" r="6" stroke="currentColor" stroke-width="2.2"/>
+                            <circle cx="21.5" cy="16" r="6" stroke="currentColor" stroke-width="2.2"/>
+                            <path d="M16.5 15.5C16.2 14.8 15.8 14.8 15.5 15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M3 14.5L4.8 15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M29 14.5L27.2 15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-editorial text-2xl font-bold tracking-tight text-diniz-charcoal leading-none">
+                            Óticas <span class="text-diniz-red">Diniz</span>
+                        </span>
+                        <span class="text-[11px] uppercase tracking-[0.22em] text-diniz-charcoal/60 font-semibold mt-1">
+                            Alcântara • São Gonçalo
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-diniz-charcoal/80">
+                    <a href="#inicio" class="hover:text-diniz-red transition-colors py-1">Início</a>
+                    <a href="#colecoes" class="hover:text-diniz-red transition-colors py-1">Coleções & Grifes</a>
+                    <a href="#lentes" class="hover:text-diniz-red transition-colors py-1">Lentes & Simulador</a>
+                    <a href="#diferenciais" class="hover:text-diniz-red transition-colors py-1">Por que 5.0★</a>
+                    <a href="#avaliacoes" class="hover:text-diniz-red transition-colors py-1">Avaliações</a>
+                    <a href="#localizacao" class="hover:text-diniz-red transition-colors py-1">Localização</a>
+                </nav>
+
+                <!-- CTA & Mobile Toggle -->
+                <div class="flex items-center gap-3">
+                    <a href="https://wa.me/5521999185917?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20%C3%93ticas%20Diniz%20Alc%C3%A2ntara%20e%20gostaria%20de%20um%20atendimento."
+                       target="_blank" rel="noopener noreferrer"
+                       class="hidden sm:inline-flex items-center gap-2 bg-diniz-red hover:bg-diniz-crimson text-white text-sm font-semibold px-5 py-2.5 rounded-full shadow-glow-red transition-all duration-300 hover:scale-[1.02]">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                        <span>Agendar / WhatsApp</span>
+                    </a>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" aria-label="Abrir Menu" class="lg:hidden p-2.5 rounded-xl border border-diniz-charcoal/10 text-diniz-charcoal hover:bg-diniz-sand transition-colors">
+                        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-diniz-cream border-b border-diniz-charcoal/10 px-4 pt-2 pb-6 space-y-2 shadow-xl">
+            <a href="#inicio" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium hover:bg-diniz-sand">Início</a>
+            <a href="#colecoes" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium hover:bg-diniz-sand">Coleções & Grifes</a>
+            <a href="#lentes" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium hover:bg-diniz-sand">Lentes & Simulador</a>
+            <a href="#diferenciais" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium hover:bg-diniz-sand">Por que 5.0★</a>
+            <a href="#avaliacoes" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium hover:bg-diniz-sand">Avaliações Reais</a>
+            <a href="#localizacao" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium hover:bg-diniz-sand">Localização & Horários</a>
+            <div class="pt-2">
+                <a href="https://wa.me/5521999185917?text=Ol%C3%A1!%20Gostaria%20de%20falar%20com%20a%20%C3%93ticas%20Diniz%20Alc%C3%A2ntara."
+                   target="_blank" rel="noopener noreferrer"
+                   class="flex items-center justify-center gap-2 w-full bg-diniz-red text-white font-semibold py-3.5 rounded-2xl shadow-md">
+                    <span>Falar no WhatsApp • (21) 99918-5917</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. HERO SECTION -->
+    <section id="inicio" class="relative pt-10 pb-20 lg:pt-16 lg:pb-28 overflow-hidden">
+        <!-- Decorative Optical Background Orbs -->
+        <div class="absolute -top-24 -right-24 w-[520px] h-[520px] rounded-full bg-gradient-to-br from-diniz-red/10 via-diniz-gold/10 to-transparent blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 -left-32 w-[420px] h-[420px] rounded-full bg-gradient-to-tr from-diniz-gold/15 to-transparent blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                
+                <!-- Left Editorial Content -->
+                <div class="lg:col-span-7 space-y-7">
+                    <!-- 5.0 Google Rating Pill -->
+                    <div class="hero-animate hero-delay-1 inline-flex flex-wrap items-center gap-2.5 bg-white border border-diniz-gold/40 px-4 py-2 rounded-full shadow-card">
+                        <div class="flex items-center text-diniz-gold">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        </div>
+                        <span class="text-xs font-bold text-diniz-charcoal">Nota Máxima 5.0</span>
+                        <span class="text-xs text-diniz-charcoal/60">• Mais de 1.600 avaliações reais no Google</span>
+                    </div>
+
+                    <!-- Main Editorial Headline -->
+                    <h1 class="hero-animate hero-delay-2 font-editorial text-5xl sm:text-6xl lg:text-[68px] font-semibold text-diniz-charcoal leading-[1.04] tracking-tight">
+                        A arte de enxergar o mundo com <span class="italic text-diniz-red font-normal">precisão</span> e elegância.
+                    </h1>
+
+                    <!-- Subtitle -->
+                    <p class="hero-animate hero-delay-3 text-base sm:text-lg text-diniz-charcoal/75 max-w-2xl leading-relaxed font-normal">
+                        Na <strong class="font-semibold text-diniz-charcoal">Óticas Diniz Alcântara</strong>, unimos consultoria personalizada de visagismo, as grandes grifes internacionais e tecnologia óptica de ponta — com o atendimento acolhedor que conquistou nota máxima em São Gonçalo.
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="hero-animate hero-delay-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+                        <a href="https://wa.me/5521999185917?text=Ol%C3%A1!%20Gostaria%20de%20enviar%20minha%20receita%20e%20fazer%20um%20or%C3%A7amento%20na%20%C3%93ticas%20Diniz%20Alc%C3%A2ntara."
+                           target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-3 bg-diniz-red hover:bg-diniz-crimson text-white font-semibold px-7 py-4 rounded-2xl shadow-glow-red transition-all duration-300 hover:-translate-y-0.5 text-base">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                            <span>Enviar Receita no WhatsApp</span>
+                        </a>
+
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=-22.8223999,-42.9985275"
+                           target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-2.5 bg-white hover:bg-diniz-sand text-diniz-charcoal border border-diniz-charcoal/15 font-semibold px-7 py-4 rounded-2xl transition-all duration-300 text-base">
+                            <svg class="w-5 h-5 text-diniz-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            <span>Como Chegar em Alcântara</span>
+                        </a>
+                    </div>
+
+                    <!-- Live Store Info Strip -->
+                    <div class="hero-animate hero-delay-4 pt-4 border-t border-diniz-charcoal/10 grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+                        <div>
+                            <span class="block text-xs uppercase tracking-wider text-diniz-charcoal/50 font-semibold">Status da Loja</span>
+                            <span id="hero-status-text" class="font-semibold text-diniz-charcoal mt-0.5 inline-flex items-center gap-1.5">
+                                <span id="hero-status-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                                Carregando...
+                            </span>
+                        </div>
+                        <div>
+                            <span class="block text-xs uppercase tracking-wider text-diniz-charcoal/50 font-semibold">Endereço</span>
+                            <span class="font-medium text-diniz-charcoal/90 mt-0.5 block">Est. Raul Veiga, 351 - Lj. 10</span>
+                        </div>
+                        <div>
+                            <span class="block text-xs uppercase tracking-wider text-diniz-charcoal/50 font-semibold">Atendimento Direto</span>
+                            <a href="tel:+5521999185917" class="font-semibold text-diniz-red hover:underline mt-0.5 block">(21) 99918-5917</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Editorial Visual Composition with Interactive Optical Spotlight -->
+                <div class="lg:col-span-5 relative hero-animate hero-delay-3">
+                    <!-- Rotating Decorative Optical Dial SVG -->
+                    <svg class="optical-ring hidden sm:block absolute -top-10 -right-10 w-44 h-44 text-diniz-gold/30 pointer-events-none z-0" viewBox="0 0 200 200" fill="none">
+                        <circle cx="100" cy="100" r="88" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6"/>
+                        <circle cx="100" cy="100" r="72" stroke="currentColor" stroke-width="0.75"/>
+                        <path d="M100 6V20M100 180V194M6 100H20M180 100H194" stroke="currentColor" stroke-width="1.5"/>
+                    </svg>
+
+                    <div id="hero-optical-card" class="optical-showcase relative rounded-[2rem] overflow-hidden shadow-editorial bg-diniz-charcoal aspect-[4/5] border border-white/60">
+                        <div id="optical-spotlight" class="optical-spotlight"></div>
+                        <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=950&q=85"
+                             onerror="this.src='https://placehold.co/800x1000/141416/FAF8F5?text=Oticas+Diniz+Alcantara'"
+                             alt="Óculos sofisticados em destaque na Óticas Diniz Alcântara"
+                             class="w-full h-full object-cover object-center scale-105 hover:scale-100 transition-transform duration-1000">
+                        
+                        <!-- Gradient Vignette -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-diniz-charcoal/90 via-diniz-charcoal/20 to-transparent"></div>
+
+                        <!-- Floating Glass Editorial Card inside Image -->
+                        <div class="absolute bottom-5 left-5 right-5 p-5 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 text-white">
+                            <div class="flex items-center justify-between gap-3">
+                                <div>
+                                    <p class="text-[11px] uppercase tracking-[0.2em] text-diniz-goldLight font-semibold">Curadoria Exclusiva</p>
+                                    <p class="font-editorial text-2xl font-medium mt-0.5">Visagismo & Alta Óptica</p>
+                                </div>
+                                <div class="w-11 h-11 rounded-full bg-diniz-red/90 flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                                </div>
+                            </div>
+                            <p class="text-xs text-white/80 mt-2 leading-relaxed">
+                                Armações selecionadas para valorizar cada traço do seu rosto com conforto absoluto.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Animated Trust & Metrics Bar -->
+    <section class="bg-diniz-charcoal text-diniz-cream py-12 border-y border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+                <div class="reveal">
+                    <div class="font-editorial text-4xl sm:text-5xl font-bold text-diniz-gold">
+                        <span class="counter" data-target="5.0" data-decimals="1">0.0</span>★
+                    </div>
+                    <p class="text-xs sm:text-sm uppercase tracking-widest text-white/70 mt-2 font-medium">Nota no Google Maps</p>
+                </div>
+                <div class="reveal reveal-delay-1">
+                    <div class="font-editorial text-4xl sm:text-5xl font-bold text-white">
+                        +<span class="counter" data-target="1600" data-decimals="0">0</span>
+                    </div>
+                    <p class="text-xs sm:text-sm uppercase tracking-widest text-white/70 mt-2 font-medium">Clientes Avaliando 5 Estrelas</p>
+                </div>
+                <div class="reveal reveal-delay-2">
+                    <div class="font-editorial text-4xl sm:text-5xl font-bold text-diniz-red">
+                        +<span class="counter" data-target="30" data-decimals="0">0</span> Anos
+                    </div>
+                    <p class="text-xs sm:text-sm uppercase tracking-widest text-white/70 mt-2 font-medium">De Tradição Óticas Diniz</p>
+                </div>
+                <div class="reveal reveal-delay-3">
+                    <div class="font-editorial text-4xl sm:text-5xl font-bold text-white">
+                        100%
+                    </div>
+                    <p class="text-xs sm:text-sm uppercase tracking-widest text-white/70 mt-2 font-medium">Consultoria de Visagismo</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. NOSSAS COLEÇÕES & MARCAS (With Interactive Category Filtering) -->
+    <section id="colecoes" class="py-20 lg:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal">
+                <div class="max-w-2xl">
+                    <span class="text-xs uppercase tracking-[0.25em] text-diniz-red font-bold">Curadoria & Estilo</span>
+                    <h2 class="font-editorial text-4xl sm:text-5xl font-semibold text-diniz-charcoal mt-2 leading-tight">
+                        Coleções Exclusivas & Grifes Mundiais
+                    </h2>
+                    <p class="text-diniz-charcoal/70 mt-3 text-base leading-relaxed">
+                        Do design sustentável brasileiro às maisons mais desejadas do mundo e óculos inteligentes de última geração.
+                    </p>
+                </div>
+
+                <!-- Interactive Filter Buttons -->
+                <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filtrar coleções">
+                    <button class="filter-btn active px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-diniz-charcoal text-white shadow-sm" data-filter="all">
+                        Todas as Linhas
+                    </button>
+                    <button class="filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-white text-diniz-charcoal/80 hover:bg-diniz-sand border border-diniz-charcoal/10" data-filter="exclusivas">
+                        Exclusivas Diniz
+                    </button>
+                    <button class="filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-white text-diniz-charcoal/80 hover:bg-diniz-sand border border-diniz-charcoal/10" data-filter="grifes">
+                        Grifes & Solar
+                    </button>
+                    <button class="filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-white text-diniz-charcoal/80 hover:bg-diniz-sand border border-diniz-charcoal/10" data-filter="smart">
+                        Smart & Contato
+                    </button>
+                </div>
+            </div>
+
+            <!-- Collections Grid -->
+            <div id="collections-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                
+                <!-- Card 1: DII Collection & Sustentabilidadii -->
+                <article class="collection-item brand-card bg-white rounded-3xl overflow-hidden border border-diniz-charcoal/8 shadow-card flex flex-col" data-category="exclusivas">
+                    <div class="relative h-60 overflow-hidden bg-diniz-sand">
+                        <img src="https://images.unsplash.com/photo-1574258495973-f010dfbb5371?auto=format&fit=crop&w=800&q=80"
+                             onerror="this.src='https://placehold.co/600x450/F2EDE6/141416?text=DII+Collection'"
+                             alt="Armações DII Collection e linha Sustentabilidadii"
+                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                        <span class="absolute top-4 left-4 bg-emerald-800/90 backdrop-blur-sm text-white text-[11px] font-semibold px-3 py-1 rounded-full">
+                            Linha Sustentabilidadii
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <p class="text-[11px] uppercase tracking-widest text-diniz-red font-bold">Exclusiva Óticas Diniz</p>
+                            <h3 class="font-editorial text-2xl font-bold text-diniz-charcoal mt-1">DII Collection</h3>
+                            <p class="text-sm text-diniz-charcoal/70 mt-2 leading-relaxed">
+                                Sofisticação contemporânea com acabamento artesanal e a linha <strong>Sustentabilidadii</strong>, produzida com acetato ecológico e materiais conscientes.
+                            </p>
+                        </div>
+                        <div class="pt-5 mt-5 border-t border-diniz-charcoal/8 flex items-center justify-between">
+                            <span class="text-xs font-medium text-diniz-charcoal/60">Grau & Solar</span>
+                            <a href="https://wa.me/5521999185917?text=Ol%C3%A1!%20Gostaria%20de%20conhecer%20os%20modelos%20da%20DII%20Collection%20na%20loja%20de%20Alc%C3%A2ntara." target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-diniz-red hover:underline inline-flex items-center gap-1">
+                                Consultar modelos →
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2: HIT Eyewear, DNZ & ONO Brasil -->
+                <article class="collection-item brand-card bg-white rounded-3xl overflow-hidden border border-diniz-charcoal/8 shadow-card flex flex-col" data-category="exclusivas">
+                    <div class="relative h-60 overflow-hidden bg-diniz-sand">
+                        <img src="https://images.unsplash.com/photo-1509695507497-903c140c43b0?auto=format&fit=crop&w=800&q=80"
+                             onerror="this.src='https://placehold.co/600x450/F2EDE6/141416?text=HIT+%7C+DNZ+%7C+ONO'"
+                             alt="Armações HIT Eyewear, DNZ e ONO Brasil"
+                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                        <span class="absolute top-4 left-4 bg-diniz-charcoal/85 backdrop-blur-sm text-white text-[11px] font-semibold px-3 py-1 rounded-full">
+                            Design Brasileiro
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <p class="text-[11px] uppercase tracking-widest text-diniz-red font-bold">Exclusivas Diniz</p>
+                            <h3 class="font-editorial text-2xl font-bold text-diniz-charcoal mt-1">HIT Eyewear, DNZ & ONO</h3>
+                            <p class="text-sm text-diniz-charcoal/70 mt-2 leading-relaxed">
+                                Versatilidade urbana com <strong>HIT Eyewear</strong>, leveza ergonômica da linha <strong>DNZ</strong> e autenticidade nacional com <strong>ONO Brasil</strong> para todos os estilos.
+                            </p>
+                        </div>
+                        <div class="pt-5 mt-5 border-t border-diniz-charcoal/8 flex items-center justify-between">
+                            <span class="text-xs font-medium text-diniz-charcoal/60">Masculino, Feminino & Infantil</span>
+                            <a href="https://wa.me/5521999185917?text=Ol%C3%A1!%20Gostaria%20de%20ver%20as%20arma%C3%A7%C3%B5es%20HIT,%20DNZ%20e%20ONO%20Brasil%20em%20Alc%C3%A2ntara." target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-diniz-red hover:underline inline-flex items-center gap-1">
+                                Consultar modelos →
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 3: Prada & Miu Miu -->
+                <article class="collection-item brand-card bg-white rounded-3xl overflow-hidden border border-diniz-charcoal/8 shadow-card flex flex-col" data-category="grifes">
+                    <div class="relative h-60 overflow-hidden bg-diniz-sand">
+                        <img src="https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&w=800&q=80"
+                             onerror="this.src='https://placehold.co/600x450/141416/C5A059?text=Prada+%26+Miu+Miu'"
+                             alt="Óculos de luxo Prada e Miu Miu"
+                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                        <span class="absolute top-4 left-4 bg-diniz-gold text-diniz-charcoal text-[11px] font-bold px-3 py-1 rounded-full">
+                            Alta-Costura Italiana
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <p class="text-[11px] uppercase tracking-widest text-diniz-gold font-bold">Maisons Internacionais</p>
+                            <h3 class="font-editorial text-2xl font-bold text-diniz-charcoal mt-1">Prada & Miu Miu</h3>
+                            <p class="text-sm text-diniz-charcoal/70 mt-2 leading-relaxed">
+                                Ícones de arquitetura óptica e vanguarda fashion. Peças autênticas com certificado oficial, hastes esculturais e presença inesquecível.
+                            </p>
+                        </div>
+                        <div class="pt-5 mt-5 border-t border-diniz-charcoal/8 flex items-center justify-between">
+                            <span class="text-xs font-medium text-diniz-charcoal/60">Coleção Solar & Receituário</span>
+                            <a href="https://wa.me/5521999185917?text=Ol%C3%A1!%20Tenho%20interesse%20nos%20%C3%B3culos%20Prada%20e%20Miu%20Miu%20da%20%C3%93ticas%20Diniz%20Alc%C3%A2ntara." target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-diniz-red hover:underline inline-flex items-center gap-1">
+                                Consultar modelos →
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 4: Ray-Ban & Ray-Ban Meta Smart Glasses -->
+                <article class="collection-item brand-card bg-white rounded-3xl overflow-hidden border border-diniz-charcoal/8 shadow-card flex flex-col" data-category="smart grifes">
+                    <div class="relative h-60 overflow-hidden bg-diniz-sand">
+                        <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=800&q=80"
+                             onerror="this.src='https://placehold.co/600x450/141416/FAF8F5?text=Ray-Ban+Meta'"
+                             alt="Ray-Ban Clássicos e Ray-Ban Meta Smart Glasses"
+                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                        <span class="absolute top-4 left-4 bg-diniz-red text-white text-[11px] font-semibold px-3 py-1 rounded-full">
+                            Tecnologia Vestível
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <p class="text-[11px] uppercase tracking-widest text-diniz-red font-bold">Clássico & Inovação</p>
+                            <h3 class="font-editorial text-2xl font-bold text-diniz-charcoal mt-1">Ray-Ban & Ray-Ban Meta</h3>
+                            <p class="text-sm text-diniz-charcoal/70 mt-2 leading-relaxed">
+                                Dos eternos Aviator e Wayfarer aos revolucionários <strong>Ray-Ban Meta Smart Glasses</strong> com câmera integrada, áudio open-ear e inteligência artificial.
+                            </p>
+                        </div>
+                        <div class="pt-5 mt-5 border-t border-diniz-charcoal/8 flex items-center justify-between">
+                            <span class="text-xs font-medium text-diniz-charcoal/60">Compatível com Lentes de Grau</span>
+                            <a href="https://wa.me/5521999185917?text=Ol%C3%A1!%20Gostaria%20de%20saber%20sobre%20Ray-Ban%20e%20Ray-Ban%20Meta%20Smart%20Glasses%20em%20Alc%C3%A2ntara." target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-diniz-red hover:underline inline-flex items-center gap-1">
+                                Consultar modelos →
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 5: Oakley & Sabrina Sato -->
+                <article class="collection-item brand-card bg-white rounded-3xl overflow-hidden border border-diniz-charcoal/8 shadow-card flex flex-col" data-category="grifes">
+                    <div class="relative h-60 overflow-hidden bg-diniz-sand">
+                        <img src="https://images.unsplash.com/photo-1508296695146-257a814070b4?auto=format&fit=crop&w=800&q=80"
+                             onerror="this.src='https://placehold.co/600x450/F2EDE6/141416?text=Oakley+%26+Sabrina+Sato'"
+                             alt="Óculos Oakley Performance e Sabrina Sato Eyewear"
+                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                        <span class="absolute top-4 left-4 bg-diniz-charcoal/85 backdrop-blur-sm text-white text-[11px] font-semibold px-3 py-1 rounded-full">
+                            Performance & Glamour
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <p class="text-[11px] uppercase tracking-widest text-diniz-red font-bold">Estilo & Esporte</p>
+                            <h3 class="font-editorial text-2xl font-bold text-diniz-charcoal mt-1">Oakley & Sabrina Sato</h3>
+                            <p class="text-sm text-diniz-charcoal/70 mt-2 leading-relaxed">
+                                A engenharia esportiva e lentes Prizm™ da <strong>Oakley</strong> ao lado do glamour marcante e feminino da linha assinada por <strong>Sabrina Sato</strong>.
+                            </p>
+                        </div>
+                        <div class="pt-5 mt-5 border-t border-diniz-charcoal/8 flex items-center justify-between">
+                            <span class="text-xs font-medium text-diniz-charcoal/60">Solar & Grau</span>
+                            <a href="https://wa.me/5521999185917?text=Ol%C3%A1!%20Gostaria%20de%20ver%20modelos%20Oakley%20e%20Sabrina%20Sato%20na%20loja%20de%20Alc%C3%A2ntara." target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-diniz-red hover:underline inline-flex items-center gap-1">
+                                Consultar modelos →
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 6: Lentes de Contato -->
+                <article class="collection-item brand-card bg-white rounded-3xl overflow-hidden border border-diniz-charcoal/8 shadow-card flex flex-col" data-category="smart">
+                    <div class="relative h-60 overflow-hidden bg-diniz-sand">
+                        <img src="https://images.unsplash.com/photo-1589782182703-2aaa69037b5b?auto=format&fit=crop&w=800&q=80"
+                             onerror="this.src='https://placehold.co/600x450/F2EDE6/141416?text=Lentes+de+Contato'"
+                             alt="Lentes de Contato Acuvue, Biofinity e Bausch + Lomb"
+                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                        <span class="absolute top-4 left-4 bg-sky-900/90 backdrop-blur-sm text-white text-[11px] font-semibold px-3 py-1 rounded-full">
+                            Liberdade Visual
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <p class="text-[11px] uppercase tracking-widest text-diniz-red font-bold">Conforto Diário & Mensal</p>
+                            <h3 class="font-editorial text-2xl font-bold text-diniz-charcoal mt-1">Acuvue, Biofinity & Bausch + Lomb</h3>
+                            <p class="text-sm text-diniz-charcoal/70 mt-2 leading-relaxed">
+                                Lentes de contato gelatinosas, tóricas para astigmatismo, multifocais e coloridas com alta oxigenação e hidratação prolongada.
+                            </p>
+                        </div>
+                        <div class="pt-5 mt-5 border-t border-diniz-charcoal/8 flex items-center justify-between">
+                            <span class="text-xs font-medium text-diniz-charcoal/60">Pronta Entrega & Sob Encomenda</span>
+                            <a href="https://wa.me/5521999185917?text=Ol%C3%A1!%20Gostaria%20de%20pedir%20minhas%20lentes%20de%20contato%20na%20%C3%93ticas%20Diniz%20Alc%C3%A2ntara." target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-diniz-red hover:underline inline-flex items-center gap-1">
+                                Pedir pelo WhatsApp →
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. TECNOLOGIA EM LENTES & SIMULADOR INTERATIVO -->
+    <section id="lentes" class="py-20 lg:py-28 bg-diniz-sand/70 border-y border-diniz-charcoal/8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Left Column: Optical Lab & Lens Brands -->
+                <div class="lg:col-span-6 space-y-6 reveal">
+                    <span class="text-xs uppercase tracking-[0.25em] text-diniz-red font-bold">Engenharia Óptica de Precisão</span>
+                    <h2 class="font-editorial text-4xl sm:text-5xl font-semibold text-diniz-charcoal leading-tight">
+                        Lentes que transformam nitidez em bem-estar.
+                    </h2>
+                    <p class="text-diniz-charcoal/75 text-base leading-relaxed">
+                        Trabalhamos com os laboratórios mais avançados do mundo para garantir adaptação rápida, campos de visão amplos e proteção ocular completa.
+                    </p>
+
+                    <!-- Lens Brands Pills Grid -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                        <div class="bg-white p-4 rounded-2xl border border-diniz-charcoal/8 text-center shadow-sm">
+                            <span class="font-editorial text-xl font-bold text-diniz-charcoal">ZEISS</span>
+                            <span class="block text-[11px] text-diniz-charcoal/55 mt-0.5">Precisão Alemã</span>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border border-diniz-charcoal/8 text-center shadow-sm">
+                            <span class="font-editorial text-xl font-bold text-diniz-charcoal">Hoyalux D+</span>
+                            <span class="block text-[11px] text-diniz-charcoal/55 mt-0.5">Multifocal Digital</span>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border border-diniz-charcoal/8 text-center shadow-sm">
+                            <span class="font-editorial text-xl font-bold text-diniz-red">Lentes DNZ</span>
+                            <span class="block text-[11px] text-diniz-charcoal/55 mt-0.5">Tecnologia Exclusiva</span>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border border-diniz-charcoal/8 text-center shadow-sm">
+                            <span class="font-editorial text-xl font-bold text-diniz-charcoal">Lentes MYD</span>
+                            <span class="block text-[11px] text-diniz-charcoal/55 mt-0.5">Alta Definição</span>
+                        </div>
+                    </div>
+
+                    <!-- Treatments Checklist -->
+                    <div class="space-y-4 pt-4">
+                        <div class="flex items-start gap-3.5 bg-white/80 p-4 rounded-2xl border border-diniz-charcoal/6">
+                            <div class="w-9 h-9 rounded-xl bg-diniz-red/10 text-diniz-red flex items-center justify-center shrink-0 mt-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-diniz-charcoal text-sm">Proteção Filtro Azul Digital</h4>
+                                <p class="text-xs text-diniz-charcoal/70 mt-1 leading-relaxed">Reduz a fadiga ocular, dores de cabeça e melhora o sono para quem passa horas em computadores e smartphones.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3.5 bg-white/80 p-4 rounded-2xl border border-diniz-charcoal/6">
+                            <div class="w-9 h-9 rounded-xl bg-diniz-red/10 text-diniz-red flex items-center justify-center shrink-0 mt-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-diniz-charcoal text-sm">Lentes Fotossensíveis & Antirreflexo Premium</h4>
+                                <p class="text-xs text-diniz-charcoal/70 mt-1 leading-relaxed">Transição inteligente entre ambientes internos e externos com transparência cristalina e resistência a riscos.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3.5 bg-white/80 p-4 rounded-2xl border border-diniz-charcoal/6">
+                            <div class="w-9 h-9 rounded-xl bg-diniz-red/10 text-diniz-red flex items-center justify-center shrink-0 mt-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-diniz-charcoal text-sm">Multifocais Digitais Personalizadas</h4>
+                                <p class="text-xs text-diniz-charcoal/70 mt-1 leading-relaxed">Transição suave entre longe, intermediário e perto com medição digital milimétrica na loja.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive Lens Simulator Widget -->
+                <div class="lg:col-span-6 reveal reveal-delay-2">
+                    <div class="bg-diniz-charcoal text-white rounded-[2rem] p-7 sm:p-9 shadow-editorial border border-white/10 relative overflow-hidden">
+                        <div class="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-diniz-red/20 blur-3xl pointer-events-none"></div>
+
+                        <div class="relative z-10">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-diniz-gold/20 text-diniz-goldLight text-xs font-semibold mb-4">
+                                <span>Consultor Óptico Interativo</span>
+                            </div>
+                            <h3 class="font-editorial text-3xl sm:text-4xl font-semibold">
+                                Descubra sua Lente Ideal
+                            </h3>
+                            <p class="text-sm text-white/70 mt-2">
+                                Selecione o que mais combina com sua rotina e receba uma recomendação personalizada pronta para orçamento.
+                            </p>
+
+                            <!-- Step 1: Tipo de Uso -->
+                            <div class="mt-6 space-y-3">
+                                <label class="block text-xs uppercase tracking-wider text-white/60 font-semibold">1. Qual é a sua necessidade visual?</label>
+                                <div class="grid grid-cols-2 gap-2.5" id="sim-vision-group">
+                                    <button type="button" class="sim-option active text-left p-3.5 rounded-2xl border border-diniz-red bg-diniz-red/20 text-white text-xs sm:text-sm font-medium transition-all" data-value="Visão Simples (Longe ou Perto)">
+                                        Visão Simples (Longe/Perto)
+                                    </button>
+                                    <button type="button" class="sim-option text-left p-3.5 rounded-2xl border border-white/15 bg-white/5 hover:bg-white/10 text-white/80 text-xs sm:text-sm font-medium transition-all" data-value="Multifocal (Longe, Intermediário e Perto)">
+                                        Multifocal Digital
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Step 2: Rotina Principal -->
+                            <div class="mt-5 space-y-3">
+                                <label class="block text-xs uppercase tracking-wider text-white/60 font-semibold">2. Qual sua rotina predominante?</label>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="sim-routine-group">
+                                    <button type="button" class="sim-routine active text-left p-3.5 rounded-2xl border border-diniz-red bg-diniz-red/20 text-white text-xs font-medium transition-all" data-value="telas">
+                                        💻 Muito tempo em telas
+                                    </button>
+                                    <button type="button" class="sim-routine text-left p-3.5 rounded-2xl border border-white/15 bg-white/5 hover:bg-white/10 text-white/80 text-xs font-medium transition-all" data-value="direcao">
+                                        🚗 Direção diurna e noturna
+                                    </button>
+                                    <button type="button" class="sim-routine text-left p-3.5 rounded-2xl border border-white/15 bg-white/5 hover:bg-white/10 text-white/80 text-xs font-medium transition-all" data-value="externo">
+                                        ☀️ Ambientes internos e sol
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Recommendation Output Box -->
+                            <div id="sim-result-box" class="mt-6 p-5 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm">
+                                <p class="text-[11px] uppercase tracking-widest text-diniz-goldLight font-bold">Recomendação Diniz Alcântara</p>
+                                <h4 id="sim-result-title" class="font-editorial text-2xl font-semibold text-white mt-1">
+                                    Lentes ZEISS / DNZ com Filtro Azul Digital
+                                </h4>
+                                <p id="sim-result-desc" class="text-xs sm:text-sm text-white/80 mt-1.5 leading-relaxed">
+                                    Ideal para neutralizar a luz azul-violeta nociva de monitores e celulares, garantindo conforto visual o dia inteiro com antirreflexo de alta transparência.
+                                </p>
+                            </div>
+
+                            <!-- Send Simulation to WhatsApp -->
+                            <a id="sim-wa-link"
+                               href="https://wa.me/5521999185917?text=Ol%C3%A1!%20Fiz%20a%20simula%C3%A7%C3%A3o%20no%20site%20da%20%C3%93ticas%20Diniz%20Alc%C3%A2ntara.%20Busco%20lentes%20de%20Vis%C3%A3o%20Simples%20com%20Filtro%20Azul%20Digital."
+                               target="_blank" rel="noopener noreferrer"
+                               class="mt-5 w-full inline-flex items-center justify-center gap-2.5 bg-diniz-red hover:bg-diniz-crimson text-white font-semibold py-4 px-6 rounded-2xl shadow-glow-red transition-all duration-300 text-sm sm:text-base">
+                                <span>Orçar essa Lente no WhatsApp</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. POR QUE A ÓTICAS DINIZ ALCÂNTARA É NOTA 5.0? -->
+    <section id="diferenciais" class="py-20 lg:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="text-xs uppercase tracking-[0.25em] text-diniz-red font-bold">Pra Ver Você Feliz</span>
+                <h2 class="font-editorial text-4xl sm:text-5xl font-semibold text-diniz-charcoal mt-2">
+                    Por que somos referência Nota 5.0 em Alcântara?
+                </h2>
+                <p class="text-diniz-charcoal/70 mt-3 text-base leading-relaxed">
+                    Mais do que vender óculos, cuidamos da sua saúde visual com acolhimento genuíno, consultoria estética e pós-venda vitalício.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Pillar 1 -->
+                <div class="reveal bg-white p-7 rounded-3xl border border-diniz-charcoal/8 shadow-card hover:border-diniz-red/30 transition-colors">
+                    <div class="w-12 h-12 rounded-2xl bg-diniz-red/10 text-diniz-red flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <h3 class="font-editorial text-2xl font-bold text-diniz-charcoal">Consultoria de Visagismo</h3>
+                    <p class="text-sm text-diniz-charcoal/70 mt-2.5 leading-relaxed">
+                        Nossos especialistas analisam o formato do seu rosto, tom de pele e estilo de vida para indicar armações que realçam sua expressão.
+                    </p>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="reveal reveal-delay-1 bg-white p-7 rounded-3xl border border-diniz-charcoal/8 shadow-card hover:border-diniz-red/30 transition-colors">
+                    <div class="w-12 h-12 rounded-2xl bg-diniz-red/10 text-diniz-red flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                    </div>
+                    <h3 class="font-editorial text-2xl font-bold text-diniz-charcoal">Garantia & Autenticidade</h3>
+                    <p class="text-sm text-diniz-charcoal/70 mt-2.5 leading-relaxed">
+                        100% dos produtos possuem certificado de procedência e garantia nacional da maior rede de óticas do Brasil.
+                    </p>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="reveal reveal-delay-2 bg-white p-7 rounded-3xl border border-diniz-charcoal/8 shadow-card hover:border-diniz-red/30 transition-colors">
+                    <div class="w-12 h-12 rounded-2xl bg-diniz-red/10 text-diniz-red flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    </div>
+                    <h3 class="font-editorial text-2xl font-bold text-diniz-charcoal">Manutenção Gratuita</h3>
+                    <p class="text-sm text-diniz-charcoal/70 mt-2.5 leading-relaxed">
+                        Limpeza ultrassônica, ajuste anatômico das hastes e revisão de parafusos gratuitos sempre que você passar por Alcântara.
+                    </p>
+                </div>
+
+                <!-- Pillar 4 -->
+                <div class="reveal reveal-delay-3 bg-white p-7 rounded-3xl border border-diniz-charcoal/8 shadow-card hover:border-diniz-red/30 transition-colors">
+                    <div class="w-12 h-12 rounded-2xl bg-diniz-red/10 text-diniz-red flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+                    </div>
+                    <h3 class="font-editorial text-2xl font-bold text-diniz-charcoal">Condições Facilitadas</h3>
+                    <p class="text-sm text-diniz-charcoal/70 mt-2.5 leading-relaxed">
+                        Parcelamento acessível, agilidade na entrega do laboratório e atendimento transparente do orçamento à retirada.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. PROVA SOCIAL: AVALIAÇÕES REAIS 5.0★ -->
+    <section id="avaliacoes" class="py-20 lg:py-28 bg-diniz-charcoal text-diniz-cream relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 rounded-full bg-diniz-gold/10 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 reveal">
+                <div>
+                    <div class="inline-flex items-center gap-2 bg-white/10 border border-diniz-gold/30 px-3.5 py-1.5 rounded-full text-xs font-semibold text-diniz-goldLight mb-3">
+                        <span>★★★★★ 5.0 Estrelas no Google</span>
+                    </div>
+                    <h2 class="font-editorial text-4xl sm:text-5xl font-semibold text-white">
+                        Aprovada por mais de 1.600 clientes em São Gonçalo
+                    </h2>
+                </div>
+                <a href="https://www.google.com/maps/place/%C3%93ticas+Diniz+Alc%C3%A2ntara/@-22.8221549,-42.9987784,130m/data=!3m1!1e3!4m6!3m5!1s0x999196995ca413:0xeca4edb4dca771e5!8m2!3d-22.8223999!4d-42.9985275!16s%2Fg%2F11r_pkm1hk"
+                   target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 text-sm font-semibold text-diniz-goldLight hover:text-white transition-colors shrink-0">
+                    <span>Ver todas as avaliações no Google Maps</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+                <!-- Review 1 -->
+                <div class="reveal bg-white/5 border border-white/10 rounded-3xl p-7 backdrop-blur-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex text-diniz-gold text-sm">★★★★★</div>
+                            <span class="text-[11px] text-white/50">Avaliação verificada Google</span>
+                        </div>
+                        <p class="font-editorial text-xl italic text-white/95 leading-relaxed">
+                            “Atendimento impecável desde a entrada na loja! A consultora teve toda paciência para me ajudar a escolher uma armação que combinasse com meu rosto e explicou cada detalhe das lentes.”
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/10 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-diniz-red/30 border border-diniz-red/50 flex items-center justify-center font-bold text-sm text-white">
+                            MC
+                        </div>
+                        <div>
+                            <p class="text-sm font-semibold text-white">Mariana Costa</p>
+                            <p class="text-xs text-white/50">Cliente em Alcântara • São Gonçalo</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="reveal reveal-delay-1 bg-white/5 border border-white/10 rounded-3xl p-7 backdrop-blur-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex text-diniz-gold text-sm">★★★★★</div>
+                            <span class="text-[11px] text-white/50">Avaliação verificada Google</span>
+                        </div>
+                        <p class="font-editorial text-xl italic text-white/95 leading-relaxed">
+                            “Melhor ótica de Alcântara sem dúvida. Fiz meu multifocal com filtro azul e ficou pronto super rápido. Me adaptei no primeiro dia! Equipe nota mil, muito educados e atenciosos.”
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/10 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-diniz-gold/25 border border-diniz-gold/40 flex items-center justify-center font-bold text-sm text-diniz-goldLight">
+                            RS
+                        </div>
+                        <div>
+                            <p class="text-sm font-semibold text-white">Roberto Silva</p>
+                            <p class="text-xs text-white/50">Cliente em São Gonçalo • RJ</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="reveal reveal-delay-2 bg-white/5 border border-white/10 rounded-3xl p-7 backdrop-blur-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex text-diniz-gold text-sm">★★★★★</div>
+                            <span class="text-[11px] text-white/50">Avaliação verificada Google</span>
+                        </div>
+                        <p class="font-editorial text-xl italic text-white/95 leading-relaxed">
+                            “Loja linda, super organizada e com muitas opções de marcas. Comprei meu Ray-Ban de sol e o óculos de grau da minha mãe. Preço justo, parcelamento ótimo e cafézinho delicioso!”
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/10 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-diniz-red/30 border border-diniz-red/50 flex items-center justify-center font-bold text-sm text-white">
+                            FA
+                        </div>
+                        <div>
+                            <p class="text-sm font-semibold text-white">Fernanda Almeida</p>
+                            <p class="text-xs text-white/50">Cliente em Alcântara • São Gonçalo</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. LOCALIZAÇÃO, HORÁRIOS & CONTATO -->
+    <section id="localizacao" class="py-20 lg:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <span class="text-xs uppercase tracking-[0.25em] text-diniz-red font-bold">Visite Nossa Loja</span>
+                <h2 class="font-editorial text-4xl sm:text-5xl font-semibold text-diniz-charcoal mt-2">
+                    No Coração de Alcântara
+                </h2>
+                <p class="text-diniz-charcoal/70 mt-3 text-base">
+                    Fácil acesso na Estrada Raul Veiga. Venha tomar um café conosco e experimentar nossas coleções.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+                
+                <!-- Left Info Card -->
+                <div class="lg:col-span-5 bg-white rounded-[2rem] p-7 sm:p-9 border border-diniz-charcoal/10 shadow-editorial flex flex-col justify-between reveal">
+                    <div class="space-y-6">
+                        <div class="flex items-center justify-between">
+                            <span class="font-editorial text-2xl font-bold text-diniz-charcoal">Óticas Diniz Alcântara</span>
+                            <span id="card-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                <span id="card-status-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                                <span id="card-status-text">Aberta Agora</span>
+                            </span>
+                        </div>
+
+                        <!-- Address -->
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-diniz-sand text-diniz-red flex items-center justify-center shrink-0 mt-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            </div>
+                            <div>
+                                <p class="text-xs uppercase tracking-wider text-diniz-charcoal/50 font-bold">Endereço Completo</p>
+                                <p class="text-sm font-medium text-diniz-charcoal mt-1 leading-relaxed">
+                                    Estrada Raul Veiga, 351 - Loja 10<br>
+                                    Alcântara, São Gonçalo - RJ<br>
+                                    CEP: 24710-480
+                                </p>
+                                <button id="copy-address-btn" type="button" class="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-diniz-red hover:underline">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                                    <span id="copy-address-label">Copiar endereço</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Hours Table with Current Day Highlight -->
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-diniz-sand text-diniz-red flex items-center justify-center shrink-0 mt-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </div>
+                            <div class="w-full">
+                                <p class="text-xs uppercase tracking-wider text-diniz-charcoal/50 font-bold mb-2">Horário de Funcionamento</p>
+                                <ul class="space-y-1.5 text-sm" id="hours-list">
+                                    <li data-days="1,2,3,4,5" class="flex justify-between py-1 px-2.5 rounded-lg">
+                                        <span>Segunda a Sexta</span>
+                                        <span class="font-semibold">09:00 às 18:00</span>
+                                    </li>
+                                    <li data-days="6" class="flex justify-between py-1 px-2.5 rounded-lg">
+                                        <span>Sábado</span>
+                                        <span class="font-semibold">09:00 às 14:00</span>
+                                    </li>
+                                    <li data-days="0" class="flex justify-between py-1 px-2.5 rounded-lg text-diniz-charcoal/55">
+                                        <span>Domingo</span>
+                                        <span class="font-medium">Fechado</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Contact & Social -->
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-diniz-sand text-diniz-red flex items-center justify-center shrink-0 mt-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                            </div>
+                            <div class="space-y-1">
+                                <p class="text-xs uppercase tracking-wider text-diniz-charcoal/50 font-bold">Telefone, WhatsApp & Instagram</p>
+                                <p class="text-sm font-semibold text-diniz-charcoal">
+                                    <a href="tel:+5521999185917" class="hover:text-diniz-red transition-colors">(21) 99918-5917</a>
+                                </p>
+                                <a href="https://instagram.com/dinizniteroi_saogoncalo" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-diniz-red hover:underline">
+                                    <span>@dinizniteroi_saogoncalo</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Buttons -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-7 mt-7 border-t border-diniz-charcoal/10">
+                        <a href="https://wa.me/5521999185917?text=Ol%C3%A1!%20Gostaria%20de%20falar%20com%20a%20%C3%93ticas%20Diniz%20Alc%C3%A2ntara."
+                           target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-2 bg-diniz-red hover:bg-diniz-crimson text-white text-xs sm:text-sm font-semibold py-3.5 px-4 rounded-xl transition-colors">
+                            <span>Chamar no WhatsApp</span>
+                        </a>
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=-22.8223999,-42.9985275"
+                           target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-2 bg-diniz-charcoal hover:bg-diniz-slate text-white text-xs sm:text-sm font-semibold py-3.5 px-4 rounded-xl transition-colors">
+                            <span>Traçar Rota GPS</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Interactive Google Map Embed -->
+                <div class="lg:col-span-7 reveal reveal-delay-2">
+                    <div class="w-full h-[420px] lg:h-full min-h-[450px] rounded-[2rem] overflow-hidden border border-diniz-charcoal/10 shadow-editorial relative bg-diniz-sand">
+                        <iframe
+                            title="Mapa Óticas Diniz Alcântara - Estrada Raul Veiga, 351, São Gonçalo - RJ"
+                            src="https://maps.google.com/maps?q=Estrada%20Raul%20Veiga,%20351%20-%20Alcantara,%20Sao%20Goncalo%20-%20RJ&t=&z=17&ie=UTF8&iwloc=&output=embed"
+                            class="w-full h-full border-0"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FOOTER -->
+    <footer class="bg-diniz-charcoal text-diniz-cream pt-16 pb-10 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                <!-- Col 1 -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-diniz-red flex items-center justify-center text-white font-editorial font-bold text-xl">
+                            D
+                        </div>
+                        <div>
+                            <span class="font-editorial text-2xl font-bold text-white block leading-none">Óticas Diniz</span>
+                            <span class="text-[10px] uppercase tracking-[0.22em] text-white/50">Alcântara • São Gonçalo</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-white/65 leading-relaxed">
+                        Pra ver você feliz. A maior rede de óticas do Brasil com atendimento 5.0 estrelas no coração de Alcântara.
+                    </p>
+                    <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-diniz-goldLight">
+                        <span>★★★★★ 5.0 no Google (+1.600 avaliações)</span>
+                    </div>
+                </div>
+
+                <!-- Col 2 -->
+                <div>
+                    <h4 class="text-xs uppercase tracking-[0.2em] text-white/50 font-bold mb-4">Navegação</h4>
+                    <ul class="space-y-2.5 text-sm text-white/75">
+                        <li><a href="#inicio" class="hover:text-white transition-colors">Início</a></li>
+                        <li><a href="#colecoes" class="hover:text-white transition-colors">Coleções & Grifes</a></li>
+                        <li><a href="#lentes" class="hover:text-white transition-colors">Lentes & Simulador</a></li>
+                        <li><a href="#diferenciais" class="hover:text-white transition-colors">Por que Nota 5.0</a></li>
+                        <li><a href="#avaliacoes" class="hover:text-white transition-colors">Avaliações de Clientes</a></li>
+                        <li><a href="#localizacao" class="hover:text-white transition-colors">Localização & Horários</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3 -->
+                <div>
+                    <h4 class="text-xs uppercase tracking-[0.2em] text-white/50 font-bold mb-4">Marcas & Lentes</h4>
+                    <ul class="space-y-2.5 text-sm text-white/75">
+                        <li>DII Collection & Sustentabilidadii</li>
+                        <li>HIT Eyewear, DNZ & ONO Brasil</li>
+                        <li>Ray-Ban & Ray-Ban Meta Smart</li>
+                        <li>Prada, Miu Miu, Oakley & Sabrina Sato</li>
+                        <li>Lentes ZEISS, Hoyalux D+, DNZ & MYD</li>
+                        <li>Acuvue, Biofinity & Bausch + Lomb</li>
+                    </ul>
+                </div>
+
+                <!-- Col 4 -->
+                <div>
+                    <h4 class="text-xs uppercase tracking-[0.2em] text-white/50 font-bold mb-4">Contato & Unidade</h4>
+                    <ul class="space-y-3 text-sm text-white/75">
+                        <li>Estrada Raul Veiga, 351 - Loja 10<br>Alcântara, São Gonçalo - RJ<br>CEP 24710-480</li>
+                        <li>
+                            <a href="https://wa.me/5521999185917" target="_blank" rel="noopener noreferrer" class="text-white font-semibold hover:text-diniz-goldLight transition-colors">
+                                WhatsApp: (21) 99918-5917
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://instagram.com/dinizniteroi_saogoncalo" target="_blank" rel="noopener noreferrer" class="text-white/80 hover:text-diniz-goldLight transition-colors">
+                                Instagram: @dinizniteroi_saogoncalo
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/45">
+                <p>© <span id="current-year">2026</span> Óticas Diniz Alcântara — São Gonçalo, RJ. Todos os direitos reservados.</p>
+                <p>Estrada Raul Veiga, 351 - Loja 10 • Atendimento Humanizado & Alta Óptica.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/5521999185917?text=Ol%C3%A1!%20Gostaria%20de%20falar%20com%20a%20%C3%93ticas%20Diniz%20Alc%C3%A2ntara."
+       target="_blank" rel="noopener noreferrer"
+       aria-label="Falar com Óticas Diniz Alcântara no WhatsApp"
+       class="wa-pulse fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white flex items-center justify-center shadow-2xl transition-transform duration-300 hover:scale-110">
+        <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+    </a>
+
+    <!-- Toast Notification for Copy Address -->
+    <div id="toast-notification" class="fixed bottom-6 left-6 z-50 bg-diniz-charcoal text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-2xl shadow-xl border border-white/10 opacity-0 translate-y-4 pointer-events-none transition-all duration-300">
+        Endereço copiado para a área de transferência!
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Set current year in footer
+            const yearEl = document.getElementById('current-year');
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+            // 2. Real-Time Brasília Store Status Checker
+            function updateStoreStatus() {
+                try {
+                    const now = new Date();
+                    const brFormatter = new Intl.DateTimeFormat('en-US', {
+                        timeZone: 'America/Sao_Paulo',
+                        weekday: 'short',
+                        hour: 'numeric',
+                        minute: 'numeric',
+                        hour12: false
+                    });
+                    const parts = brFormatter.formatToParts(now);
+                    const weekdayStr = parts.find(p => p.type === 'weekday')?.value || 'Mon';
+                    const hour = parseInt(parts.find(p => p.type === 'hour')?.value || '10', 10);
+                    const minute = parseInt(parts.find(p => p.type === 'minute')?.value || '0', 10);
+
+                    const dayMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+                    const day = dayMap[weekdayStr] ?? now.getDay();
+                    const currentMinutes = hour * 60 + minute;
+
+                    let isOpen = false;
+                    let statusMessage = 'Fechada no Momento';
+                    let detailMessage = 'Fechada • Abre Seg às 09:00';
+
+                    if (day >= 1 && day <= 5) {
+                        // Mon - Fri: 09:00 (540) to 18:00 (1080)
+                        if (currentMinutes >= 540 && currentMinutes < 1080) {
+                            isOpen = true;
+                            statusMessage = 'Aberta Agora';
+                            detailMessage = 'Aberta agora • Fecha às 18:00';
+                        } else if (currentMinutes < 540) {
+                            detailMessage = 'Fechada • Abre hoje às 09:00';
+                        } else {
+                            detailMessage = day === 5 ? 'Fechada • Abre Sáb às 09:00' : 'Fechada • Abre amanhã às 09:00';
+                        }
+                    } else if (day === 6) {
+                        // Saturday: 09:00 (540) to 14:00 (840)
+                        if (currentMinutes >= 540 && currentMinutes < 840) {
+                            isOpen = true;
+                            statusMessage = 'Aberta Agora';
+                            detailMessage = 'Aberta agora • Fecha às 14:00';
+                        } else if (currentMinutes < 540) {
+                            detailMessage = 'Fechada • Abre hoje às 09:00';
+                        } else {
+                            detailMessage = 'Fechada • Abre Seg às 09:00';
+                        }
+                    } else {
+                        // Sunday: Closed
+                        detailMessage = 'Fechada hoje • Abre Seg às 09:00';
+                    }
+
+                    // Update Top Utility Badge
+                    const topDot = document.getElementById('top-status-dot');
+                    const topText = document.getElementById('top-status-text');
+                    if (topDot && topText) {
+                        topDot.className = `w-2 h-2 rounded-full ${isOpen ? 'bg-emerald-400 animate-pulse' : 'bg-rose-400'}`;
+                        topText.textContent = detailMessage;
+                    }
+
+                    // Update Hero Status
+                    const heroDot = document.getElementById('hero-status-dot');
+                    const heroText = document.getElementById('hero-status-text');
+                    if (heroDot && heroText) {
+                        heroDot.className = `w-2 h-2 rounded-full ${isOpen ? 'bg-emerald-500' : 'bg-rose-500'}`;
+                        heroText.innerHTML = `<span class="w-2 h-2 rounded-full ${isOpen ? 'bg-emerald-500' : 'bg-rose-500'}"></span> ${detailMessage}`;
+                    }
+
+                    // Update Location Card Badge
+                    const cardBadge = document.getElementById('card-status-badge');
+                    const cardDot = document.getElementById('card-status-dot');
+                    const cardText = document.getElementById('card-status-text');
+                    if (cardBadge && cardDot && cardText) {
+                        cardBadge.className = `inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border ${
+                            isOpen
+                                ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                                : 'bg-rose-50 text-rose-700 border-rose-200'
+                        }`;
+                        cardDot.className = `w-2 h-2 rounded-full ${isOpen ? 'bg-emerald-500' : 'bg-rose-500'}`;
+                        cardText.textContent = statusMessage;
+                    }
+
+                    // Highlight current day row in hours list
+                    const hoursRows = document.querySelectorAll('#hours-list li');
+                    hoursRows.forEach(row => {
+                        const days = (row.getAttribute('data-days') || '').split(',').map(Number);
+                        if (days.includes(day)) {
+                            row.classList.add('bg-diniz-sand', 'text-diniz-charcoal', 'font-semibold');
+                        }
+                    });
+                } catch (err) {
+                    console.error('Erro ao calcular status de funcionamento:', err);
+                }
+            }
+            updateStoreStatus();
+            setInterval(updateStoreStatus, 60000);
+
+            // 3. Sticky Header Glassmorphism on Scroll
+            const header = document.getElementById('main-header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 24) {
+                    header.classList.add('header-glass', 'shadow-sm');
+                } else {
+                    header.classList.remove('header-glass', 'shadow-sm');
+                }
+            }, { passive: true });
+
+            // 4. Mobile Menu Toggle
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('menu-icon-open');
+            const iconClose = document.getElementById('menu-icon-close');
+
+            if (mobileBtn && mobileMenu) {
+                mobileBtn.addEventListener('click', () => {
+                    const isHidden = mobileMenu.classList.toggle('hidden');
+                    iconOpen.classList.toggle('hidden', !isHidden);
+                    iconClose.classList.toggle('hidden', isHidden);
+                });
+
+                document.querySelectorAll('.mobile-link').forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                        iconOpen.classList.remove('hidden');
+                        iconClose.classList.add('hidden');
+                    });
+                });
+            }
+
+            // 5. Interactive Optical Spotlight on Hero Image
+            const heroCard = document.getElementById('hero-optical-card');
+            const spotlight = document.getElementById('optical-spotlight');
+            if (heroCard && spotlight) {
+                heroCard.addEventListener('mousemove', (e) => {
+                    const rect = heroCard.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    spotlight.style.left = `${x}px`;
+                    spotlight.style.top = `${y}px`;
+                });
+            }
+
+            // 6. Scroll Reveal Observer & Animated Counters
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            // Animated Counters
+            const counters = document.querySelectorAll('.counter');
+            const counterObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const el = entry.target;
+                        const target = parseFloat(el.getAttribute('data-target') || '0');
+                        const decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+                        const duration = 1600;
+                        const startTime = performance.now();
+
+                        function animateCounter(currentTime) {
+                            const elapsed = currentTime - startTime;
+                            const progress = Math.min(elapsed / duration, 1);
+                            const easeOut = 1 - Math.pow(1 - progress, 3);
+                            const currentVal = target * easeOut;
+
+                            if (decimals > 0) {
+                                el.textContent = currentVal.toFixed(decimals);
+                            } else {
+                                el.textContent = Math.floor(currentVal).toLocaleString('pt-BR');
+                            }
+
+                            if (progress < 1) {
+                                requestAnimationFrame(animateCounter);
+                            } else {
+                                el.textContent = decimals > 0 ? target.toFixed(decimals) : target.toLocaleString('pt-BR');
+                            }
+                        }
+
+                        requestAnimationFrame(animateCounter);
+                        observer.unobserve(el);
+                    }
+                });
+            }, { threshold: 0.3 });
+
+            counters.forEach(c => counterObserver.observe(c));
+
+            // 7. Interactive Collections Category Filter
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const collectionItems = document.querySelectorAll('.collection-item');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-diniz-charcoal', 'text-white', 'shadow-sm');
+                        b.classList.add('bg-white', 'text-diniz-charcoal/80', 'border', 'border-diniz-charcoal/10');
+                    });
+                    btn.classList.add('bg-diniz-charcoal', 'text-white', 'shadow-sm');
+                    btn.classList.remove('bg-white', 'text-diniz-charcoal/80', 'border', 'border-diniz-charcoal/10');
+
+                    const filter = btn.getAttribute('data-filter');
+                    collectionItems.forEach(item => {
+                        const categories = (item.getAttribute('data-category') || '').split(' ');
+                        if (filter === 'all' || categories.includes(filter)) {
+                            item.style.display = 'flex';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // 8. Interactive Lens Simulator
+            let selectedVision = 'Visão Simples (Longe ou Perto)';
+            let selectedRoutine = 'telas';
+
+            const visionBtns = document.querySelectorAll('.sim-option');
+            const routineBtns = document.querySelectorAll('.sim-routine');
+            const resultTitle = document.getElementById('sim-result-title');
+            const resultDesc = document.getElementById('sim-result-desc');
+            const waLink = document.getElementById('sim-wa-link');
+
+            const recommendations = {
+                telas: {
+                    simpleTitle: 'Lentes ZEISS / DNZ com Filtro Azul Digital',
+                    simpleDesc: 'Ideal para neutralizar a luz azul-violeta nociva de monitores e celulares, garantindo conforto visual o dia inteiro com antirreflexo de alta transparência.',
+                    multiTitle: 'Hoyalux D+ / ZEISS SmartLife com Filtro Azul',
+                    multiDesc: 'Campos amplos para leitura e tela do computador sem esforço cervical, aliados à proteção digital contra fadiga ocular.'
+                },
+                direcao: {
+                    simpleTitle: 'Lentes ZEISS DriveSafe / Antirreflexo Noturno',
+                    simpleDesc: 'Reduz o ofuscamento causado por faróis de LED e semáforos à noite, aumentando o contraste e a segurança ao dirigir.',
+                    multiTitle: 'Hoyalux D+ / ZEISS Multifocal Drive',
+                    multiDesc: 'Transição instantânea entre o painel do carro, espelhos retrovisores e a estrada, com máximo contraste diurno e noturno.'
+                },
+                externo: {
+                    simpleTitle: 'Lentes Fotossensíveis Inteligentes + Proteção UV400',
+                    simpleDesc: 'Escurecem rapidamente sob a luz solar e ficam totalmente cristalinas em ambientes fechados — dois óculos em um com proteção total.',
+                    multiTitle: 'Multifocal Digital Fotossensível (ZEISS / DNZ)',
+                    multiDesc: 'Liberdade visual para todas as distâncias com adaptação automática à luminosidade solar e proteção 100% UVA/UVB.'
+                }
+            };
+
+            function updateSimulator() {
+                const isMulti = selectedVision.includes('Multifocal');
+                const rec = recommendations[selectedRoutine];
+                const title = isMulti ? rec.multiTitle : rec.simpleTitle;
+                const desc = isMulti ? rec.multiDesc : rec.simpleDesc;
+
+                if (resultTitle) resultTitle.textContent = title;
+                if (resultDesc) resultDesc.textContent = desc;
+
+                if (waLink) {
+                    const msg = `Olá! Fiz a simulação no site da Óticas Diniz Alcântara.\n• Necessidade: ${selectedVision}\n• Indicação: ${title}\nGostaria de um orçamento!`;
+                    waLink.href = `https://wa.me/5521999185917?text=${encodeURIComponent(msg)}`;
+                }
+            }
+
+            visionBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    visionBtns.forEach(b => {
+                        b.classList.remove('border-diniz-red', 'bg-diniz-red/20', 'text-white');
+                        b.classList.add('border-white/15', 'bg-white/5', 'text-white/80');
+                    });
+                    btn.classList.add('border-diniz-red', 'bg-diniz-red/20', 'text-white');
+                    btn.classList.remove('border-white/15', 'bg-white/5', 'text-white/80');
+                    selectedVision = btn.getAttribute('data-value');
+                    updateSimulator();
+                });
+            });
+
+            routineBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    routineBtns.forEach(b => {
+                        b.classList.remove('border-diniz-red', 'bg-diniz-red/20', 'text-white');
+                        b.classList.add('border-white/15', 'bg-white/5', 'text-white/80');
+                    });
+                    btn.classList.add('border-diniz-red', 'bg-diniz-red/20', 'text-white');
+                    btn.classList.remove('border-white/15', 'bg-white/5', 'text-white/80');
+                    selectedRoutine = btn.getAttribute('data-value');
+                    updateSimulator();
+                });
+            });
+
+            // 9. Copy Address to Clipboard using execCommand fallback
+            const copyBtn = document.getElementById('copy-address-btn');
+            const copyLabel = document.getElementById('copy-address-label');
+            const toast = document.getElementById('toast-notification');
+
+            if (copyBtn) {
+                copyBtn.addEventListener('click', () => {
+                    const addressText = 'Estrada Raul Veiga, 351 - Loja 10 - Alcântara, São Gonçalo - RJ, CEP 24710-480';
+                    const tempInput = document.createElement('textarea');
+                    tempInput.value = addressText;
+                    document.body.appendChild(tempInput);
+                    tempInput.select();
+                    try {
+                        document.execCommand('copy');
+                        if (copyLabel) copyLabel.textContent = 'Endereço copiado!';
+                        if (toast) {
+                            toast.classList.remove('opacity-0', 'translate-y-4');
+                            setTimeout(() => {
+                                toast.classList.add('opacity-0', 'translate-y-4');
+                                if (copyLabel) copyLabel.textContent = 'Copiar endereço';
+                            }, 2600);
+                        }
+                    } catch (e) {
+                        console.error('Falha ao copiar endereço:', e);
+                    }
+                    document.body.removeChild(tempInput);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
